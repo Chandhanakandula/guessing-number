@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎯 Guess Master</h1>
+        <p>Welcome, <strong>{{ username }}</strong></p>
+    </div>
+
+    <div class="info-bar">
+        <div class="info-card">
+            <h3>Difficulty</h3>
+            <p>{{ difficulty }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Range</h3>
+            <p>1 - {{ max_number }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Attempts Left</h3>
+            <p>{{ total - attempts }}</p>
+        </div>
+    </div>
+
+    <div class="progress">
+        <div class="progress-fill">
+            style="width: {{ progress }}%;"
+        </div>
+    </div>
+
+    {% if message %}
+    <div class="message">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div class="guess-box">
+        <form action="/game" method="POST">
+
+            <input
+                type="number"
+                name="guess"
+                placeholder="Enter your guess"
+                required>
+
+            <button type="submit">
+                🎯 Guess
+            </button>
+
+        </form>
+    </div>
+
+    {% if history %}
+    <div class="history">
+
+        <h2>Previous Guesses</h2>
+
+        <div class="chips">
+
+            {% for item in history %}
+            <span class="chip">{{ item }}</span>
+            {% endfor %}
+
+        </div>
+
+    </div>
+    {% endif %}
+
+    <div class="leaderboard">
+
+        <h2>🏆 Leaderboard</h2>
+
+        <table>
+
+            <tr>
+                <th>Player</th>
+                <th>Attempts</th>
+            </tr>
+
+            {% for row in leaderboard %}
+
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <div class="buttons">
+
+        <form action="/playagain" method="POST">
+            <button class="play-btn">
+                🔄 Play Again
+            </button>
+        </form>
+
+        <form action="/logout" method="GET">
+            <button class="close-btn">
+                ❌ Close Game
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Congratulations</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="winner-card">
+
+        <h1>🎉 Congratulations {{ username }}! 🎉</h1>
+
+        <h2>You guessed the correct number.</h2>
+
+        <br>
+
+        <div class="card">
+
+            <h2>🎯 Correct Number</h2>
+
+            <h1>{{ number }}</h1>
+
+        </div>
+
+        <br>
+
+        <div class="card">
+
+            <h2>🏆 Attempts Used</h2>
+
+            <h1>{{ attempts }}</h1>
+
+        </div>
+
+        <br>
+
+        <p style="font-size:22px;color:green;font-weight:bold;">
+
+            Excellent Job!
+
+        </p>
+
+        <br>
+
+        <form action="/playagain" method="POST">
+
+            <button
+                type="submit"
+                class="play-btn">
+
+                🔄 Play Again
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/logout">
+
+            <button
+                type="button"
+                class="logout-btn">
+
+                🚪 Logout
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

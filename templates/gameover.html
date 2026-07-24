@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Game Over</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="winner-card">
+
+        <h1>😢 Game Over!</h1>
+
+        <h2>Better Luck Next Time.</h2>
+
+        <br>
+
+        <div class="card">
+
+            <h2>🎯 Correct Number</h2>
+
+            <h1>{{ number }}</h1>
+
+        </div>
+
+        <br>
+
+        <p style="font-size:20px;color:red;font-weight:bold;">
+
+            You have used all your attempts.
+
+        </p>
+
+        <br>
+
+        <form action="/playagain" method="POST">
+
+            <button
+                type="submit"
+                class="play-btn">
+
+                🔄 Play Again
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/logout">
+
+            <button
+                type="button"
+                class="logout-btn">
+
+                🚪 Logout
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

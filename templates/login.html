@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Guess Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🎯 Guess Master</h1>
+        <p>Welcome! Enter your details to start playing.</p>
+    </div>
+
+    <form action="/" method="POST">
+
+        <label for="username">👤 Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            required>
+
+        <label for="difficulty">🎮 Select Difficulty</label>
+        <select id="difficulty" name="difficulty">
+            <option value="Easy">Easy (1–50)</option>
+            <option value="Medium" selected>Medium (1–100)</option>
+            <option value="Hard">Hard (1–200)</option>
+        </select>
+
+        <button type="submit">▶ Start Game</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
